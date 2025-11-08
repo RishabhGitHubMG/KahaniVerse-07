@@ -1,0 +1,713 @@
+<div class="admin-dashboard" *ngIf="!isLoading(); else loadingTemplate">
+  <!-- Header -->
+  <div class="admin-header">
+    <div class="admin-header-content">
+      <h1>KahaniVerse Admin Dashboard</h1>
+      <div class="header-actions">
+        <button (click)="openPasswordModal()" class="btn btn-secondary" type="button">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+          </svg>
+          Change Password
+        </button>
+        <button (click)="handleLogout()" class="btn-logout" type="button">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="admin-stats">
+    <div class="stat-card" (click)="setActiveTab('contacts')">
+      <div>
+        <h3>{{ contacts().length }}</h3>
+        <p>Contacts</p>
+      </div>
+    </div>
+    <div class="stat-card" (click)="setActiveTab('newsletters')">
+      <div>
+        <h3>{{ newsletters().length }}</h3>
+        <p>Subscribers</p>
+      </div>
+    </div>
+    <div class="stat-card" (click)="setActiveTab('audiobooks')">
+      <div>
+        <h3>{{ audiobooks().length }}</h3>
+        <p>Audiobooks</p>
+      </div>
+    </div>
+    <div class="stat-card" (click)="setActiveTab('blogs')">
+      <div>
+        <h3>{{ blogs().length }}</h3>
+        <p>Blog Posts</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="admin-tabs">
+    <button 
+      [class.active]="activeTab() === 'analytics'"
+      (click)="setActiveTab('analytics')"
+      type="button"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+      </svg>
+      Analytics
+    </button>
+    <button 
+      [class.active]="activeTab() === 'contacts'"
+      (click)="setActiveTab('contacts')"
+      type="button"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+      </svg>
+      Contacts
+    </button>
+    <button 
+      [class.active]="activeTab() === 'newsletters'"
+      (click)="setActiveTab('newsletters')"
+      type="button"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+      </svg>
+      Newsletters
+    </button>
+    <button 
+      [class.active]="activeTab() === 'audiobooks'"
+      (click)="setActiveTab('audiobooks')"
+      type="button"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747m0-13c5.5 0 10 4.745 10 10.747M9 9h1.646a1 1 0 01.97 1.293l-.282 1.405A1 1 0 0110.464 13h3.072m-5.023 5h3.066a2 2 0 002-2v-1m0-5h1.066a2 2 0 012 2v1m0 0h1.066"></path>
+      </svg>
+      Audiobooks
+    </button>
+    <button 
+      [class.active]="activeTab() === 'blogs'"
+      (click)="setActiveTab('blogs')"
+      type="button"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747m0-13c5.5 0 10 4.745 10 10.747M9 9h1.646a1 1 0 01.97 1.293l-.282 1.405A1 1 0 0110.464 13h3.072m-5.023 5h3.066a2 2 0 002-2v-1m0-5h1.066a2 2 0 012 2v1m0 0h1.066"></path>
+      </svg>
+      Blogs
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div class="admin-content">
+    <!-- Analytics Tab -->
+    <div *ngIf="activeTab() === 'analytics' && analytics()">
+      <div class="analytics-section">
+        <h2>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+          Analytics Overview
+        </h2>
+
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <h3>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              Recent Activity (Last 7 Days)
+            </h3>
+            <div class="activity-stats">
+              <div class="activity-item">
+                <span>New Contacts:</span>
+                <strong>{{ analytics().recent_contacts || 0 }}</strong>
+              </div>
+              <div class="activity-item">
+                <span>New Subscribers:</span>
+                <strong>{{ analytics().recent_newsletters || 0 }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-card" *ngIf="analytics().popular_audiobooks && analytics().popular_audiobooks.length > 0">
+            <h3>Popular Audiobooks</h3>
+            <div class="activity-stats">
+              <div class="activity-item" *ngFor="let book of analytics().popular_audiobooks.slice(0, 5)">
+                <span>{{ book.title }}</span>
+                <strong>{{ book.view_count }} views</strong>
+              </div>
+            </div>
+          </div>
+          <div class="analytics-card" *ngIf="!analytics().popular_audiobooks || analytics().popular_audiobooks.length === 0">
+            <h3>Popular Audiobooks</h3>
+            <p class="no-data">No audiobook views yet</p>
+          </div>
+
+          <div class="analytics-card" *ngIf="analytics().popular_blogs && analytics().popular_blogs.length > 0">
+            <h3>Popular Blogs</h3>
+            <div class="activity-stats">
+              <div class="activity-item" *ngFor="let blog of analytics().popular_blogs.slice(0, 5)">
+                <span>{{ blog.title }}</span>
+                <strong>{{ blog.view_count }} views</strong>
+              </div>
+            </div>
+          </div>
+          <div class="analytics-card" *ngIf="!analytics().popular_blogs || analytics().popular_blogs.length === 0">
+            <h3>Popular Blogs</h3>
+            <p class="no-data">No blog views yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contacts Tab -->
+    <div *ngIf="activeTab() === 'contacts'">
+      <div class="data-table">
+        <div class="table-header">
+          <h2>Contact Messages</h2>
+          <div class="table-actions">
+            <button 
+              (click)="bulkDeleteContacts()" 
+              [disabled]="selectedContacts().length === 0"
+              class="btn btn-danger"
+              type="button"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              Delete Selected
+            </button>
+            <button (click)="exportContacts()" class="btn btn-secondary" type="button">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="search-box">
+            <input 
+              type="text" 
+              placeholder="Search contacts..." 
+              [(ngModel)]="searchContacts"
+              data-testid="contacts-search"
+            >
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="checkbox-col">
+                <input type="checkbox" (change)="toggleAllContacts()" [checked]="selectedContacts().length === filteredContacts.length && filteredContacts.length > 0">
+              </th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let contact of filteredContacts">
+              <td class="checkbox-col">
+                <input 
+                  type="checkbox" 
+                  (change)="toggleContactSelection(contact.id)"
+                  [checked]="selectedContacts().includes(contact.id)"
+                >
+              </td>
+              <td>{{ contact.name }}</td>
+              <td>{{ contact.email }}</td>
+              <td class="message-cell">{{ contact.message }}</td>
+              <td>{{ contact.created_at | date:'MMM dd, yyyy' }}</td>
+              <td>
+                <button (click)="deleteContact(contact.id)" class="btn-delete" type="button" title="Delete">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="filteredContacts.length === 0">
+              <td colspan="6" class="no-data">No contacts yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Newsletters Tab -->
+    <div *ngIf="activeTab() === 'newsletters'">
+      <div class="data-table">
+        <div class="table-header">
+          <h2>Newsletter Subscriptions</h2>
+          <div class="table-actions">
+            <button 
+              (click)="bulkDeleteNewsletters()" 
+              [disabled]="selectedNewsletters().length === 0"
+              class="btn btn-danger"
+              type="button"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              Delete Selected
+            </button>
+            <button (click)="exportNewsletters()" class="btn btn-secondary" type="button">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="search-box">
+            <input 
+              type="text" 
+              placeholder="Search subscribers..." 
+              [(ngModel)]="searchNewsletters"
+              data-testid="newsletters-search"
+            >
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="checkbox-col">
+                <input type="checkbox" (change)="toggleAllNewsletters()" [checked]="selectedNewsletters().length === filteredNewsletters.length && filteredNewsletters.length > 0">
+              </th>
+              <th>Email</th>
+              <th>Subscribed Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let newsletter of filteredNewsletters">
+              <td class="checkbox-col">
+                <input 
+                  type="checkbox" 
+                  (change)="toggleNewsletterSelection(newsletter.id)"
+                  [checked]="selectedNewsletters().includes(newsletter.id)"
+                >
+              </td>
+              <td>{{ newsletter.email }}</td>
+              <td>{{ newsletter.created_at | date:'MMM dd, yyyy' }}</td>
+              <td>
+                <button (click)="deleteNewsletter(newsletter.id)" class="btn-delete" type="button" title="Delete">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="filteredNewsletters.length === 0">
+              <td colspan="4" class="no-data">No subscriptions yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Audiobooks Tab -->
+    <div *ngIf="activeTab() === 'audiobooks'">
+      <div class="data-table">
+        <div class="table-header">
+          <h2>Audiobooks</h2>
+          <button (click)="openAudiobookModal('add')" class="btn btn-secondary" type="button">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Add Audiobook
+          </button>
+        </div>
+
+        <div class="filter-section">
+          <div class="search-box">
+            <input 
+              type="text" 
+              placeholder="Search audiobooks..." 
+              [(ngModel)]="searchAudiobooks"
+              data-testid="audiobooks-search"
+            >
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="checkbox-col">
+                <input type="checkbox" (change)="toggleAllAudiobooks()" [checked]="selectedAudiobooks().length === filteredAudiobooks.length && filteredAudiobooks.length > 0">
+              </th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Duration</th>
+              <th>Featured</th>
+              <th>Views</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let audiobook of filteredAudiobooks">
+              <td class="checkbox-col">
+                <input 
+                  type="checkbox" 
+                  (change)="toggleAudiobookSelection(audiobook.id)"
+                  [checked]="selectedAudiobooks().includes(audiobook.id)"
+                >
+              </td>
+              <td>{{ audiobook.title }}</td>
+              <td><span class="category-badge">{{ audiobook.category }}</span></td>
+              <td>{{ audiobook.duration }}</td>
+              <td>{{ audiobook.featured ? 'Yes' : 'No' }}</td>
+              <td>{{ audiobook.view_count || 0 }}</td>
+              <td>
+                <button (click)="openAudiobookModal('edit', audiobook)" class="btn-edit" type="button" title="Edit">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                  </svg>
+                </button>
+                <button (click)="deleteAudiobook(audiobook.id)" class="btn-delete" type="button" title="Delete">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="filteredAudiobooks.length === 0">
+              <td colspan="7" class="no-data">No audiobooks yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Blogs Tab -->
+    <div *ngIf="activeTab() === 'blogs'">
+      <div class="data-table">
+        <div class="table-header">
+          <h2>Blog Posts</h2>
+          <button (click)="openBlogModal('add')" class="btn btn-secondary" type="button">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Add Blog Post
+          </button>
+        </div>
+
+        <div class="filter-section">
+          <div class="search-box">
+            <input 
+              type="text" 
+              placeholder="Search blogs..." 
+              [(ngModel)]="searchBlogs"
+              data-testid="blogs-search"
+            >
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="checkbox-col">
+                <input type="checkbox" (change)="toggleAllBlogs()" [checked]="selectedBlogs().length === filteredBlogs.length && filteredBlogs.length > 0">
+              </th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Featured</th>
+              <th>Views</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let blog of filteredBlogs">
+              <td class="checkbox-col">
+                <input 
+                  type="checkbox" 
+                  (change)="toggleBlogSelection(blog.id)"
+                  [checked]="selectedBlogs().includes(blog.id)"
+                >
+              </td>
+              <td>{{ blog.title }}</td>
+              <td><span class="category-badge">{{ blog.category }}</span></td>
+              <td>{{ blog.date | date:'MMM dd, yyyy' }}</td>
+              <td>{{ blog.featured ? 'Yes' : 'No' }}</td>
+              <td>{{ blog.view_count || 0 }}</td>
+              <td>
+                <button (click)="openBlogModal('edit', blog)" class="btn-edit" type="button" title="Edit">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                  </svg>
+                </button>
+                <button (click)="deleteBlog(blog.id)" class="btn-delete" type="button" title="Delete">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="filteredBlogs.length === 0">
+              <td colspan="7" class="no-data">No blogs yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Overlay -->
+<div *ngIf="showModal()" class="modal-overlay" (click)="$event.target === $event.currentTarget && closeModal()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ modalMode() === 'add' ? 'Add' : 'Edit' }} {{ modalType() === 'audiobook' ? 'Audiobook' : 'Blog' }}</h2>
+      <button (click)="closeModal()" class="btn-close" type="button">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <form (submit)="handleModalSubmit($event)" class="modal-form">
+      <div *ngIf="modalType() === 'audiobook'">
+        <div class="form-group">
+          <label>Title *</label>
+          <input 
+            type="text" 
+            [(ngModel)]="formData().title"
+            (ngModelChange)="updateFormData('title', $event)"
+            name="title"
+            required
+            placeholder="Enter audiobook title"
+            data-testid="audiobook-title-input"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <select 
+            [(ngModel)]="formData().category"
+            (ngModelChange)="updateFormData('category', $event)"
+            name="category"
+            required
+            data-testid="audiobook-category-select"
+          >
+            <option *ngFor="let cat of categories().audiobook_categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Duration *</label>
+          <input 
+            type="text" 
+            [(ngModel)]="formData().duration"
+            (ngModelChange)="updateFormData('duration', $event)"
+            name="duration"
+            required
+            placeholder="e.g., 2h 30m"
+            data-testid="audiobook-duration-input"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Thumbnail URL *</label>
+          <input 
+            type="url" 
+            [(ngModel)]="formData().thumbnail"
+            (ngModelChange)="updateFormData('thumbnail', $event)"
+            name="thumbnail"
+            required
+            placeholder="https://example.com/image.jpg"
+            data-testid="audiobook-thumbnail-input"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>YouTube/Spotify Link *</label>
+          <input 
+            type="url" 
+            [(ngModel)]="formData().link"
+            (ngModelChange)="updateFormData('link', $event)"
+            name="link"
+            required
+            placeholder="https://youtube.com/..."
+            data-testid="audiobook-link-input"
+          >
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label>
+            <input 
+              type="checkbox" 
+              [(ngModel)]="formData().featured"
+              (ngModelChange)="updateFormData('featured', $event)"
+              name="featured"
+              data-testid="audiobook-featured-input"
+            >
+            Featured
+          </label>
+        </div>
+      </div>
+
+      <div *ngIf="modalType() === 'blog'">
+        <div class="form-group">
+          <label>Title *</label>
+          <input 
+            type="text" 
+            [(ngModel)]="formData().title"
+            (ngModelChange)="updateFormData('title', $event)"
+            name="title"
+            required
+            placeholder="Enter blog title"
+            data-testid="blog-title-input"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <select 
+            [(ngModel)]="formData().category"
+            (ngModelChange)="updateFormData('category', $event)"
+            name="category"
+            required
+            data-testid="blog-category-select"
+          >
+            <option *ngFor="let cat of categories().blog_categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date *</label>
+          <input 
+            type="date" 
+            [(ngModel)]="formData().date"
+            (ngModelChange)="updateFormData('date', $event)"
+            name="date"
+            required
+            data-testid="blog-date-input"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Excerpt *</label>
+          <textarea 
+            [(ngModel)]="formData().excerpt"
+            (ngModelChange)="updateFormData('excerpt', $event)"
+            name="excerpt"
+            required
+            placeholder="Brief description of the blog post"
+            rows="3"
+            data-testid="blog-excerpt-input"
+          ></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label>
+            <input 
+              type="checkbox" 
+              [(ngModel)]="formData().featured"
+              (ngModelChange)="updateFormData('featured', $event)"
+              name="featured"
+              data-testid="blog-featured-input"
+            >
+            Featured
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" (click)="closeModal()" class="btn btn-secondary">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary">
+          {{ modalMode() === 'add' ? 'Add' : 'Update' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Password Modal -->
+<div *ngIf="showPasswordModal()" class="modal-overlay" (click)="$event.target === $event.currentTarget && closePasswordModal()">
+  <div class="modal-content modal-small">
+    <div class="modal-header">
+      <h2>Change Password</h2>
+      <button (click)="closePasswordModal()" class="btn-close" type="button">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <form (submit)="handleChangePassword($event)" class="modal-form">
+      <div class="form-group">
+        <label>Current Password *</label>
+        <input 
+          type="password" 
+          [(ngModel)]="passwordData().current_password"
+          (ngModelChange)="updatePasswordData('current_password', $event)"
+          name="current_password"
+          required
+          placeholder="Enter current password"
+          data-testid="current-password-input"
+        >
+      </div>
+
+      <div class="form-group">
+        <label>New Password *</label>
+        <input 
+          type="password" 
+          [(ngModel)]="passwordData().new_password"
+          (ngModelChange)="updatePasswordData('new_password', $event)"
+          name="new_password"
+          required
+          minlength="6"
+          placeholder="Enter new password"
+          data-testid="new-password-input"
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Confirm New Password *</label>
+        <input 
+          type="password" 
+          [(ngModel)]="passwordData().confirm_password"
+          (ngModelChange)="updatePasswordData('confirm_password', $event)"
+          name="confirm_password"
+          required
+          minlength="6"
+          placeholder="Confirm new password"
+          data-testid="confirm-password-input"
+        >
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" (click)="closePasswordModal()" class="btn btn-secondary">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary">
+          Change Password
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Loading Template -->
+<ng-template #loadingTemplate>
+  <div class="admin-loading">
+    <div class="spinner"></div>
+    <p>Loading dashboard...</p>
+  </div>
+</ng-template>
